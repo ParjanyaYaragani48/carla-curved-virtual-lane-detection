@@ -1,0 +1,27 @@
+server:
+  host: "127.0.0.1"
+  port: 2000
+  timeout: 15.0
+  synchronous_mode: true
+  fixed_delta_seconds: 0.05  # 20 FPS simulation step
+
+world:
+  default_map: "Town04"      # Highway curves (use Town07 for unmarked rural curves)
+  weather: "ClearNoon"
+
+ego_vehicle:
+  blueprint: "vehicle.tesla.model3"
+  autopilot: true
+  spawn_index: 0             # Set to null for random spawn point
+
+camera:
+  width: 1280
+  height: 720
+  fov: 90.0
+  transform:
+    x: 1.6                   # Forward from vehicle center (meters)
+    y: 0.0                   # Lateral offset
+    z: 1.5                   # Height above ground (meters)
+    pitch: -5.0              # Slight downward tilt to maximize road view
+    yaw: 0.0
+    roll: 0.0

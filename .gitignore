@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Outputs & Media (keep assets/ for README previews)
+outputs/*.mp4
+outputs/*.avi
+outputs/frames/*.png
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
