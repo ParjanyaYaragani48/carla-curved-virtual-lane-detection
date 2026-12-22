@@ -6,7 +6,7 @@ server:
   fixed_delta_seconds: 0.05  # 20 FPS simulation step
 
 world:
-  default_map: "Town04"      # Highway curves (use Town07 for unmarked rural curves)
+  default_map: "Town15"      # Highway curves (use Town07 for unmarked rural curves)
   weather: "ClearNoon"
 
 ego_vehicle:

@@ -4,3 +4,4 @@ opencv-python>=4.9.0
 pyyaml>=6.0.1
 torch>=2.2.0
 torchvision>=0.17.0
+transformers>=4.40.0
