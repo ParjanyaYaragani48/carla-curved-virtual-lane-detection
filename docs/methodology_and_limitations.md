@@ -70,9 +70,9 @@ $$a_{\text{px}} = a_m \frac{\Delta y^2}{\Delta x}, \qquad b_{\text{px}} = -2 a_{
 ### 4.2 Distance-Weighted Ridge Regression
 Ordinary least-squares `np.polyfit` amplifies noisy far-field observations quadratically and spikes wildly on short dashed segments. Both `CurvedLaneDetector` and `VirtualLaneGenerator` solve a normalized distance-weighted Ridge regression in metric space:
 
-$$\hat{\beta} = (A^\top W A + \Lambda)^{-1} A^\top W x_m, \qquad W = \operatorname{diag}\!\left(\frac{\exp(-d_i / \tau)}{\sum_j \exp(-d_j / \tau)}\right)$$
+$$\hat{\beta} = (A^\top W A + \Lambda)^{-1} A^\top W x_m, \qquad W = \mathrm{diag}\left(\frac{\exp(-d_i / \tau)}{\sum_j \exp(-d_j / \tau)}\right)$$
 
-where $A_i = [d_i^2, d_i, 1]$, $\Lambda = \operatorname{diag}(\lambda_a, \lambda_b, 0)$, and normalization keeps regularization strength invariant to sample count:
+where $A_i = [d_i^2, d_i, 1]$, $\Lambda = \mathrm{diag}(\lambda_a, \lambda_b, 0)$, and normalization keeps regularization strength invariant to sample count:
 - **CV lane detector:** $\tau = 20\text{ m}$, $\lambda_a = 1000$, $\lambda_b = 3.0$ (2-pass with `< 14 px` inlier gate).
 - **Virtual road-edge fitter:** $\tau = 18\text{ m}$, $\lambda_a = 1800$, $\lambda_b = 4.5$ (2-pass with `< 0.70 m` inlier gate).
 
