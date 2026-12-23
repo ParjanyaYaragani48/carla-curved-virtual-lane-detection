@@ -52,11 +52,9 @@ class OverlayRenderer:
         ploty = np.linspace(0, h - 1, 40)
         radii = []
         for fit in (state.left_fit, state.right_fit):
-            fitx = np.polyval(fit, ploty)
-            fit_cr = np.polyfit(ploty * self.ipm.ym_per_pix, fitx * self.ipm.xm_per_pix, 2)
-            a, b = fit_cr[0], fit_cr[1]
-            y_m = y_eval * self.ipm.ym_per_pix
-            r = ((1 + (2 * a * y_m + b) ** 2) ** 1.5) / max(abs(2 * a), 1e-5)
+            a_m = float(fit[0]) * self.ipm.xm_per_pix / (self.ipm.ym_per_pix ** 2)
+            b_m = -(2.0 * float(fit[0]) * y_eval + float(fit[1])) * self.ipm.xm_per_pix / self.ipm.ym_per_pix
+            r = ((1.0 + b_m ** 2) ** 1.5) / max(abs(2.0 * a_m), 1e-5)
             radii.append(min(r, 5000.0))
 
         return float(np.mean(radii)), float(lat_offset_m)

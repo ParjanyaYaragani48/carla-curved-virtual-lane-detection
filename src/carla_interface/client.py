@@ -19,6 +19,9 @@ class CarlaSession:
         self.camera: Optional[carla.Sensor] = None
         self.image_queue: queue.Queue = queue.Queue(maxsize=4)
 
+        self.imu_sensor = None
+        self.latest_yaw_rate: float = 0.0
+
     def connect(self) -> None:
         """Connect to CARLA server, load map, and apply simulation settings."""
         srv = self.cfg["server"]
@@ -82,7 +85,19 @@ class CarlaSession:
         )
         self.camera = self.world.spawn_actor(cam_bp, cam_transform, attach_to=self.vehicle)
         self.camera.listen(self._on_camera_frame)
+        imu_bp = self.world.get_blueprint_library().find("sensor.other.imu")
+        self.imu_sensor = self.world.spawn_actor(imu_bp, carla.Transform(), attach_to=self.vehicle)
+        self.imu_sensor.listen(lambda data: setattr(self, "latest_yaw_rate", float(data.gyroscope.z)))
 
+    def get_ego_motion(self) -> tuple[float, float, float]:
+        """Return (yaw_rate_rad_s, forward_speed_mps, dt_s) for IMU/kinematic fusion."""
+        if self.vehicle is None:
+            return 0.0, 0.0, 0.05
+        vel = self.vehicle.get_velocity()
+        speed_mps = float((vel.x ** 2 + vel.y ** 2 + vel.z ** 2) ** 0.5)
+        dt = float(self.cfg["server"].get("fixed_delta_seconds", 0.05))
+        return self.latest_yaw_rate, speed_mps, dt
+    
     def _on_camera_frame(self, image: carla.Image) -> None:
         """Callback to convert CARLA BGRA buffer to OpenCV BGR numpy array."""
         array = np.frombuffer(image.raw_data, dtype=np.uint8)
@@ -108,6 +123,10 @@ class CarlaSession:
             self.camera.stop()
             self.camera.destroy()
             self.camera = None
+        if self.imu_sensor is not None:
+            self.imu_sensor.stop()
+            self.imu_sensor.destroy()
+            self.imu_sensor = None
         if self.vehicle is not None:
             self.vehicle.destroy()
             self.vehicle = None

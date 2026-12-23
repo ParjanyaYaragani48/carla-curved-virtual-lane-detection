@@ -1,7 +1,5 @@
-# Note: Install the CARLA 1.0 Python 3.12 .whl matching your Docker image separately.
 numpy>=1.26.0
 opencv-python>=4.9.0
-pyyaml>=6.0.1
-torch>=2.2.0
-torchvision>=0.17.0
-transformers>=4.40.0
+PyYAML>=6.0.1
+torch>=2.1.0
+onnxruntime-gpu>=1.24.0

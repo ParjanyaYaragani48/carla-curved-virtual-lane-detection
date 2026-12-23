@@ -1,25 +1,21 @@
-# Python
+# Python & packaging
 __pycache__/
 *.py[cod]
-venv/
+*.egg-info/
+build/
+dist/
 .venv/
+venv/
 
-# Outputs & Media (keep assets/ for README previews)
-outputs/*.mp4
-outputs/*.avi
-outputs/frames/*.png
+# Model weights & TensorRT engine caches (auto-downloaded at runtime)
+weights/
+
+# Runtime recordings & temporary snapshots (keep assets/ tracked)
+outputs/
+*.mp4
+*.avi
 
 # IDE & OS
 .vscode/
 .idea/
 .DS_Store
-
-# Docker files & local build wheels
-Dockerfile
-Dockerfile.*
-.dockerignore
-docker-compose.yml
-docker-compose.yaml
-compose.yml
-compose.yaml
-wheels/
