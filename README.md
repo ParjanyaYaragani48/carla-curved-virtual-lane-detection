@@ -116,7 +116,7 @@ docker run --privileged --gpus all --net=host \
 
 ### 2. Install Package & Dependencies
 ```bash
-git clone https://github.com/https://github.com/ParjanyaYaragani48/carla-curved-virtual-lane-detection.git
+git clone https://github.com/ParjanyaYaragani48/carla-curved-virtual-lane-detection.git
 cd carla-curved-virtual-lane-detection
 
 conda activate carla   # Environment with CARLA 1.0 Python 3.12 wheel installed
