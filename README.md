@@ -110,8 +110,8 @@ carla-curved-virtual-lane-detection/
 Launching offscreen at low quality maximizes simulation throughput on dense maps:
 
 ```bash
-docker run --privileged --gpus all --net=host \
-  carlasim/carla:latest /bin/bash ./CarlaUE4.sh -RenderOffScreen -quality-level=Low
+docker run -d --name carla --rm --device=nvidia.com/gpu=all --net=host \
+  carlasim/carla:1.0 bash CarlaUnreal.sh -RenderOffScreen -nosound
 ```
 
 ### 2. Install Package & Dependencies
