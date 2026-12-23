@@ -4,10 +4,14 @@ A real-time monocular ADAS perception pipeline that detects **curved lane markin
 
 Designed around standard onboard automotive sensors (front RGB camera, 6-DOF IMU yaw rate, and vehicle speed) with **zero HD-map or simulator waypoint shortcuts**, the pipeline is validated in **CARLA 1.0 (UE5)** using **YOLOPv2 (ONNX Runtime CUDA / TensorRT FP16)**, analytic pinhole Bird's-Eye View (BEV) geometry, and kinematic sensor fusion.
 
-![Pipeline Demo - Marked Curves](assets/demo_marked_curve.gif)
-![Pipeline Demo - Virtual Lane Fallback](assets/demo_virtual_lane.gif)
+## Demo Videos
 
----
+Click any preview below to watch the full uncut run on YouTube:
+
+| Town10HD_Opt (Urban Curves & Shadows) | Town12 (Mixed Roads & Intersections) | Town15 (Tight Curves & Foliage) |
+| :---: | :---: | :---: |
+| [![Town10HD_Opt Demo](https://img.youtube.com/vi/vTBGAPgj5VU/maxresdefault.jpg)](https://youtu.be/vTBGAPgj5VU) | [![Town12 Demo](https://img.youtube.com/vi/Aeq3tmgD4f0/maxresdefault.jpg)](https://youtu.be/Aeq3tmgD4f0) | [![Town15 Demo](https://img.youtube.com/vi/Cpre7a7GJg4/maxresdefault.jpg)](https://youtu.be/Cpre7a7GJg4) |
+| [▶ Watch Full Run](https://youtu.be/vTBGAPgj5VU) | [▶ Watch Full Run](https://youtu.be/Aeq3tmgD4f0) | [▶ Watch Full Run](https://youtu.be/Cpre7a7GJg4) |
 
 ## Key Capabilities & Real-World Design Rationale
 
