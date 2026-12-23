@@ -118,11 +118,24 @@ $$
 
 ---
 
-## 5. Assumptions & Current Limitations
+## 5. Observed Edge Cases, Assumptions & Limitations
 
-1. **Planar Ground Assumption:** The static homography assumes flat road geometry over `2–28 m`. Steep hills, banked curves, or heavy braking pitch transients introduce far-field projection drift until compensated by IMU pitch/roll.
-2. **Weather & Nighttime Generalization:** `YOLOPv2` (trained on BDD100K) generalizes well to daytime urban/suburban scenes, but severe rain reflections, dense fog, or low-light nighttime glare can degrade mask recall without weather-augmented fine-tuning.
-3. **Unmarked Markings & Complex Aprons:** Regional markings absent from BDD100K (e.g., yellow box junctions) require lightweight geometric filtering. Entering wide unstructured roundabouts from a dead stop ($v < 2\text{ m/s}$) keeps the virtual horizon short until velocity builds.
+### Observed Edge Cases
+
+| Real-World Edge Case | Observed Failure Behavior | Current Mitigation & Residual Behavior |
+| :--- | :--- | :--- |
+| **Harsh Building Shadows & Dappled Foliage** | Classical thresholding dropped shadowed solid paint and false-triggered on bright sunlit asphalt slits between tree fronds. | Resolved by single-pass `YOLOPv2` panoptic segmentation; under extreme contrast transitions, dashed-line recall can briefly dip into `PARTIAL` mode before recovering. |
+| **Cross-Hatched Yellow Box Junctions** | Unfamiliar regional intersection markings punched internal holes in the drivable-area mask and triggered false lane segments. | Mitigated via `RETR_EXTERNAL` internal road-mask hole filling and multi-run yellow row suppression in BEV. |
+| **Open Unmarked Intersections & Turning Aprons** | Curb geometry disappears mid-junction, while corner curb flares can pull a single-line fit sideways during straight traversal. | Handled via wide-intersection width cutoff, a straight-driving curb-flare guard, and IMU kinematic curvature fusion (`v > 2.0 m/s`). Residual limit: turning from a dead stop keeps the virtual horizon short (`~6 m`) until speed builds. |
+| **Stationary Stops at Traffic Lights** | Minor frame-to-frame mask jitter while parked caused curvature oscillation and `PARTIAL` / `VIRTUAL` mode flicker. | Eliminated via a stationary state freeze (`v < 0.35 m/s` and yaw rate `< 0.03 rad/s`). |
+| **Turn Pockets & Diverging Split Lanes** | One lane boundary hooks into a turn pocket while the other continues straight, distorting lane width and center offset. | Pairwise curvature/heading parallelism checks reject the diverging branch into `PARTIAL` mode, and rolling lane-width updates pause unless parallelism is high. |
+| **Lead-Vehicle & Roadside Occlusion** | Close traffic temporarily hides lane markings and road edges ahead, shortening reliable lookahead. | The confidence-adaptive horizon retracts smoothly to the supported range and clips overlays to the drivable mask; heavy occlusion falls back to `PARTIAL` or `VIRTUAL` tracking. |
+
+### Key Assumptions & Residual Limitations
+
+1. **Planar Local Road Surface:** The static pinhole homography assumes flat road geometry over `2–28 m`. Steep hills, banked curves, or heavy braking pitch transients introduce far-field projection drift until compensated by live IMU pitch/roll.
+2. **Weather & Nighttime Generalization:** Pretrained BDD100K weights generalize well to daytime urban and suburban roads, but severe rain reflections, dense fog, or nighttime headlamp glare can reduce mask recall without weather-augmented fine-tuning.
+3. **2nd-Order Curve Geometry:** Quadratic polynomials accurately model single curves over `6–26 m` but cannot represent S-curve inflection points as faithfully as cubic or clothoid splines.
 
 ---
 

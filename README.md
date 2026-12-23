@@ -107,7 +107,7 @@ carla-curved-virtual-lane-detection/
 ## Installation & Setup
 
 ### Prerequisites
-- Ubuntu 22.04 LTS, NVIDIA RTX GPU with CUDA drivers, and Python 3.12
+- Ubuntu 24.04 LTS, NVIDIA RTX GPU with CUDA drivers, and Python 3.12
 - CARLA 1.0 (UE5) Docker container and matching CARLA Python `.whl`
 
 ### 1. Launch CARLA 1.0 Server
@@ -115,7 +115,7 @@ Launching offscreen at low quality maximizes simulation throughput on dense maps
 
 ```bash
 docker run -d --name carla --rm --device=nvidia.com/gpu=all --net=host \
-  carlasim/carla:1.0 bash CarlaUnreal.sh -RenderOffScreen -nosound
+  carlasim/carla:1.0 bash CarlaUnreal.sh -RenderOffScreen -nosound -quality-level=Low
 ```
 
 ### 2. Install Package & Dependencies
@@ -178,10 +178,11 @@ The HUD reports smoothed confidence (`Conf`), active lookahead distance (`Len` i
 
 ---
 
-## Methodology, Limitations & Future Work
+## Methodology, Assumptions, Edge Cases & Future Work
 
-- **Methodology:** Single-pass `YOLOPv2` perception extracts drivable area and lane markings; analytic pinhole IPM projects masks into a `20 m × 26 m` metric BEV (`400×360`); IMU-warped search bands and distance-weighted Ridge regression fit smooth lane quadratics; a three-state tracker fuses visual geometry with vehicle kinematics and dynamically scales display length with confidence.
-- **Key Limitations:** Assumes a locally planar road surface (uncompensated for steep grades or braking pitch), inherits daytime/urban biases from BDD100K under severe weather or nighttime glare, and shares single-GPU compute with UE5 during simulation.
-- **Next Steps:** Validate on real-world driving datasets (BDD100K, CULane) and dashcam footage, deploy on embedded automotive hardware (e.g., NVIDIA Jetson Orin/Xavier via TensorRT) with real CAN/IMU feeds during closed-track vehicle trials, add pitch-compensated IPM, and upgrade to clothoid splines.
+- **Methodology:** Single-pass `YOLOPv2` panoptic perception extracts drivable area and lane markings; analytic pinhole IPM projects masks into a `20 m × 26 m` metric BEV (`400×360`); IMU-warped search bands and distance-weighted Ridge regression fit smooth curved lanes; a three-state tracker (`MARKED` / `PARTIAL` / `VIRTUAL`) fuses visual geometry with vehicle kinematics and dynamically scales lookahead distance with confidence.
+- **Key Assumptions:** Assumes a locally planar road surface over `2–28 m`, calibrated fixed camera extrinsics, and onboard availability of vehicle speed and yaw rate (standard over automotive CAN).
+- **Observed Edge Cases & Limitations:** Tested and mitigated harsh building/tree shadows, yellow cross-hatched box junctions, open unmarked intersections, corner curb flares, traffic-light jitter, and diverging turn pockets. Remaining limitations include uncompensated steep road grades/braking pitch, low-speed (`< 2 m/s`) open-junction turns from a stop, S-curve inflection points, and adverse rain/night generalization without fine-tuning.
+- **Next Steps:** Evaluate on real-world driving datasets (BDD100K, CULane) and dashcam footage, deploy TensorRT FP16/INT8 on embedded automotive hardware (NVIDIA Jetson Orin/Xavier) with live CAN/IMU feeds during closed-track vehicle trials, add pitch-compensated IPM, and upgrade to clothoid splines.
 
-For full mathematical derivations, engineering trade-offs, and detailed analysis, see [`docs/methodology_and_limitations.md`](docs/methodology_and_limitations.md).
+For full mathematical derivations, edge-case details, and real-world validation plans, see [`docs/methodology_and_limitations.md`](docs/methodology_and_limitations.md).
