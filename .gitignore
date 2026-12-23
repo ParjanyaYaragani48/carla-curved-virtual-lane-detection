@@ -13,3 +13,13 @@ outputs/frames/*.png
 .vscode/
 .idea/
 .DS_Store
+
+# Docker files & local build wheels
+Dockerfile
+Dockerfile.*
+.dockerignore
+docker-compose.yml
+docker-compose.yaml
+compose.yml
+compose.yaml
+wheels/

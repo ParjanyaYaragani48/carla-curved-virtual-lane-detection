@@ -1,4 +1,5 @@
 import argparse
+from email import parser
 import time
 import cv2
 from src.carla_interface.client import CarlaSession
@@ -20,6 +21,10 @@ def main() -> None:
     parser.add_argument("--pipe-cfg", default="configs/pipeline_config.yaml")
     parser.add_argument("--map", default=None, help="Optional CARLA map override.")
     parser.add_argument("--record", default=None, help="Output MP4 path (e.g., outputs/demo.mp4).")
+    parser.add_argument("--host", default=None, help="Override CARLA server host (e.g., 127.0.0.1).")
+    parser.add_argument("--port", type=int, default=None, help="Override CARLA server port.")
+    parser.add_argument("--headless", action="store_true", help="Disable OpenCV GUI windows (for headless Docker/recording).")
+    parser.add_argument("--max-frames", type=int, default=0, help="Stop automatically after N frames (0 = run until quit).")
     parser.add_argument(
         "--video-fps",
         type=float,
@@ -29,6 +34,10 @@ def main() -> None:
     args = parser.parse_args()
 
     carla_cfg = load_yaml(args.carla_cfg)
+    if args.host:
+        carla_cfg["server"]["host"] = args.host
+    if args.port:
+        carla_cfg["server"]["port"] = args.port
     pipe_cfg = load_yaml(args.pipe_cfg)
     lane_cfg = pipe_cfg["lane_detector"]
     track_cfg = pipe_cfg["tracking"]
