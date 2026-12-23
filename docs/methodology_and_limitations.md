@@ -4,7 +4,7 @@ This document details the technical design, mathematical models, engineering tra
 
 ---
 
-## 1. Design Philosophy: Built for Real-World ADAS, Validated in CARLA
+## 1. Design Philosophy
 
 Although developed and tested in **CARLA 1.0**, every architectural choice targets deployment on real road vehicles using standard production sensors:
 
@@ -123,7 +123,6 @@ $$
 1. **Planar Ground Assumption:** The static homography assumes flat road geometry over `2–28 m`. Steep hills, banked curves, or heavy braking pitch transients introduce far-field projection drift until compensated by IMU pitch/roll.
 2. **Weather & Nighttime Generalization:** `YOLOPv2` (trained on BDD100K) generalizes well to daytime urban/suburban scenes, but severe rain reflections, dense fog, or low-light nighttime glare can degrade mask recall without weather-augmented fine-tuning.
 3. **Unmarked Markings & Complex Aprons:** Regional markings absent from BDD100K (e.g., yellow box junctions) require lightweight geometric filtering. Entering wide unstructured roundabouts from a dead stop ($v < 2\text{ m/s}$) keeps the virtual horizon short until velocity builds.
-4. **Why No VLM in the Real-Time Loop:** Large Vision-Language Models (`1–4 FPS`, `250–800 ms` latency) lack sub-pixel spatial precision for control-grade lane fitting; they fit only as low-frequency asynchronous scene supervisors, not frame-by-frame perception backbones.
 
 ---
 
