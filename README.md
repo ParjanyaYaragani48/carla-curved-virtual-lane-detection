@@ -57,12 +57,12 @@ Click any preview below to watch the full uncut run on YouTube:
                  │  ┌───────────────────────────────────────┐     │
                  │  │ VirtualLaneGenerator (virtual_lane)   │◀────┘ Kinematic prior &
                  │  │  • MARKED / PARTIAL / VIRTUAL states  │       red-light freeze
-                 │  │  • Metric normal offset & curb fit    │     │
-                 │  │  • Slew-rate EMA & adaptive horizon   │     │
-                 │  └───────────────────┬───────────────────┘     │
-                 │                      ▼                         │
-                 │  ┌───────────────────────────────────────┐     │
-                 └─▶│   OverlayRenderer (overlay_renderer)  │     │
+                 │  │  • Metric normal offset & curb fit    │     
+                 │  │  • Slew-rate EMA & adaptive horizon   │     
+                 │  └───────────────────┬───────────────────┘     
+                 │                      ▼                         
+                 │  ┌───────────────────────────────────────┐     
+                 └─▶│   OverlayRenderer (overlay_renderer)  │     
                     │  • Horizon crop + smooth tip fade     │
                     │  • Road-clipped perspective overlay   │
                     └───────────────────┬───────────────────┘
