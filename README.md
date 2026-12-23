@@ -220,7 +220,7 @@ python3 -c "import carla; c = carla.Client('127.0.0.1', 2000); c.set_timeout(10.
 
 ### Step 2: Clone Repository & Install Python Dependencies
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/carla-curved-virtual-lane-detection.git
+git clone [https://github.com/](https://github.com/)ParjanyaYaragani48/carla-curved-virtual-lane-detection.git
 cd carla-curved-virtual-lane-detection
 
 # Activate your Python 3.12 environment (containing the CARLA 1.0 wheel)
