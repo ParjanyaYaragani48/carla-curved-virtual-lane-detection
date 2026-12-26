@@ -186,3 +186,7 @@ The HUD reports smoothed confidence (`Conf`), active lookahead distance (`Len` i
 - **Next Steps:** Evaluate on real-world driving datasets (BDD100K, CULane) and dashcam footage, deploy TensorRT FP16/INT8 on embedded automotive hardware (NVIDIA Jetson Orin/Xavier) with live CAN/IMU feeds during closed-track vehicle trials, add pitch-compensated IPM, and upgrade to clothoid splines.
 
 For full mathematical derivations, edge-case details, and real-world validation plans, see [`docs/methodology_and_limitations.md`](docs/methodology_and_limitations.md).
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
